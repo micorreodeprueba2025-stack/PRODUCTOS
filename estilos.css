@@ -1,33 +1,71 @@
-.productos {
-    display: flex;
-    justify-content: space-around;
-    margin: 20px;
-}
+/* Utilidades */
+.container { width: min(1100px, 92%); margin: 0 auto; }
+.sr-only { position:absolute; left:-9999px; }
 
-.producto {
-    background: #f9f9f9;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    padding: 15px;
-    width: 40%;
-    text-align: center;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-}
+/* Hero */
+.hero { background: linear-gradient(120deg,#0f172a,#1f2937); color:#fff; padding:48px 0; }
+.hero__content h2{ margin:0 0 .3rem; font-size:clamp(1.4rem,3vw,2rem); }
+.hero__content p{ margin:.2rem 0 1rem; color:#e5e7eb; }
 
-.producto h2 {
-    color: #333;
-}
+/* Botones */
+.btn{ display:inline-block; padding:.7rem 1rem; border-radius:8px; border:1px solid #cbd5e1; background:#fff; cursor:pointer; }
+.btn--primary{ background:#2563eb; border-color:#2563eb; color:#fff; }
+.btn--ghost{ background:transparent; color:#0f172a; }
+.btn:hover{ filter:brightness(1.05); }
 
-.producto button {
-    margin-top: 10px;
-    padding: 10px 15px;
-    background-color: #28a745;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-}
+/* Filtros */
+.filtros__form{ display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end; }
+.filtros__form label{ display:flex; flex-direction:column; font-weight:600; }
 
-.producto button:hover {
-    background-color: #218838;
-}
+/* Layout principal */
+.layout{ display:grid; grid-template-columns: 1fr 320px; gap:22px; }
+@media (max-width: 900px){ .layout{ grid-template-columns:1fr; } }
+
+/* Productos (rejilla) */
+.productos{ display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+@media (max-width: 720px){ .productos{ grid-template-columns:1fr; } }
+.producto{ background:#fff; border:1px solid #e5e9f2; border-radius:12px; overflow:hidden; box-shadow:0 6px 18px rgba(16,24,40,.04); }
+.producto__media img{ width:100%; height:auto; display:block; }
+.producto__content{ padding:14px; }
+.producto__meta{ display:flex; gap:10px; align-items:center; margin:.5rem 0; }
+.precio{ font-weight:800; color:#0f172a; }
+.badge{ font-size:.8rem; padding:.1rem .5rem; border-radius:6px; border:1px solid #cbd5e1; }
+.badge--new{ background:#ecfeff; color:#0369a1; border-color:#67e8f9; }
+.badge--sale{ background:#fef3c7; color:#92400e; border-color:#f59e0b; }
+
+/* Paginación */
+.paginacion{ display:flex; gap:8px; justify-content:center; margin-top:10px; }
+.paginacion a{ padding:.4rem .7rem; border:1px solid #cbd5e1; border-radius:6px; text-decoration:none; color:#0f172a; }
+.paginacion a.is-active{ background:#0f172a; color:#fff; border-color:#0f172a; }
+
+/* Aside */
+.sidebar .card{ background:#fff; border:1px solid #e5e9f2; border-radius:10px; padding:14px; margin-bottom:14px; }
+.mini-cart{ list-style:none; padding:0; margin:.3rem 0 1rem; }
+.total{ margin:.6rem 0 1rem; }
+
+/* Opiniones */
+.opiniones{ background:#f7f9fc; padding:40px 0; }
+.grid-3{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+@media (max-width: 900px){ .grid-3{ grid-template-columns:1fr; } }
+.opinion{ background:#fff; border:1px solid #e5e9f2; border-radius:10px; padding:16px; }
+
+/* FAQ */
+.faq{ padding:40px 0; }
+.faq details{ background:#fff; border:1px solid #e5e9f2; border-radius:10px; padding:12px 14px; margin-bottom:10px; }
+
+/* Newsletter */
+.newsletter{ background:#111827; color:#e5e7eb; padding:36px 0; }
+.newsletter__form{ display:flex; gap:10px; flex-wrap:wrap; }
+.newsletter__form input{ padding:.6rem .8rem; border:1px solid #374151; border-radius:8px; background:#0b1220; color:#fff; }
+
+/* Contacto */
+.contacto{ padding:40px 0; }
+.contacto__form .grid-2{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+@media (max-width: 720px){ .contacto__form .grid-2{ grid-template-columns:1fr; } }
+.contacto__form input, .contacto__form textarea{ width:100%; padding:.6rem .8rem; border:1px solid #cbd5e1; border-radius:8px; }
+
+/* Footer */
+.site-footer{ background:#0f172a; color:#cbd5e1; padding:20px 0; }
+.footer__grid{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.site-footer a{ color:#cbd5e1; text-decoration:none; }
+.site-footer ul{ display:flex; gap:12px; list-style:none; margin:0; padding:0; }

@@ -1,33 +1,279 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <title>Productos</title>
-    <link rel="stylesheet" href="estilo.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Productos | Catálogo</title>
+  <link rel="stylesheet" href="estilo.css" />
 </head>
 <body>
-    <header>
-        <h1>Nuestros Productos</h1>
-    </header>
+  <!-- HEADER -->
+  <header class="site-header" role="banner">
+    <h1>Productos Importados</h1>
+    <nav aria-label="Navegación principal">
+      <ul>
+        <li><a href="#catalogo">Catálogo</a></li>
+        <li><a href="#opiniones">Opiniones</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
 
-    <main>
-        <section class="productos">
-            <article class="producto">
-                <h2>Coche importado</h2>
-                <p>Un coche de lujo con todas las prestaciones.</p>
-                <p>Tu sueño hecho realidad</p>
-                <button>Comprar</button>
-            </article>
-            <article class="producto">
-                <h2>Moto deportiva</h2>
-                <p>Velocidad y diseño en un solo vehículo.</p>
-                <button>Comprar</button>
-            </article>
-        </section>
-    </main>
+  <!-- HERO / PORTADA -->
+  <section class="hero" aria-label="Promoción principal">
+    <div class="hero__content container">
+      <h2>Calidad y rendimiento al mejor precio</h2>
+      <p>Explora nuestra selección de coches, motos y accesorios importados con garantía y envío rápido.</p>
+      <a class="btn btn--primary" href="#catalogo">Ver catálogo</a>
+    </div>
+  </section>
 
-    <footer>
-        <p>Proyecto de prueba con Git - 2025</p>
-    </footer>
+  <!-- FILTROS Y BUSCADOR -->
+  <section class="filtros container" aria-label="Herramientas de filtrado">
+    <form class="filtros__form" action="#" method="get">
+      <label>
+        Buscar
+        <input type="search" name="q" placeholder="Busca por nombre o modelo…" />
+      </label>
+
+      <label>
+        Categoría
+        <select name="categoria">
+          <option value="">Todas</option>
+          <option value="coches">Coches</option>
+          <option value="motos">Motos</option>
+          <option value="accesorios">Accesorios</option>
+        </select>
+      </label>
+
+      <label>
+        Precio máx.
+        <input type="number" name="precio" min="0" step="100" placeholder="Ej. 30000" />
+      </label>
+
+      <button class="btn" type="submit">Filtrar</button>
+      <button class="btn btn--ghost" type="reset">Limpiar</button>
+    </form>
+  </section>
+
+  <!-- LAYOUT PRINCIPAL: CATÁLOGO + ASIDE -->
+  <main class="layout container" id="catalogo">
+    <!-- CATÁLOGO DE PRODUCTOS -->
+    <section class="productos" aria-label="Listado de productos">
+      <!-- Tarjeta 1 -->
+      <article class="producto" data-cat="coches">
+        <picture class="producto__media">
+          <img src="https://picsum.photos/seed/coche1/640/400" alt="Coche importado sedán negro" loading="lazy" />
+        </picture>
+        <div class="producto__content">
+          <h3>Coche Sedán Premium</h3>
+          <p>Motor turbo, asistencia avanzada y consumo eficiente.</p>
+          <div class="producto__meta">
+            <span class="precio">28.900 €</span>
+            <span class="badge badge--new">Nuevo</span>
+          </div>
+          <button class="btn btn--primary">Añadir al carrito</button>
+        </div>
+      </article>
+
+      <!-- Tarjeta 2 -->
+      <article class="producto" data-cat="motos">
+        <picture class="producto__media">
+          <img src="https://picsum.photos/seed/moto1/640/400" alt="Moto deportiva roja" loading="lazy" />
+        </picture>
+        <div class="producto__content">
+          <h3>Moto Deportiva 600</h3>
+          <p>Ligera, ágil y lista para la carretera.</p>
+          <div class="producto__meta">
+            <span class="precio">9.700 €</span>
+            <span class="badge badge--sale">-10%</span>
+          </div>
+          <button class="btn btn--primary">Añadir al carrito</button>
+        </div>
+      </article>
+
+      <!-- Tarjeta 3 -->
+      <article class="producto" data-cat="accesorios">
+        <picture class="producto__media">
+          <img src="https://picsum.photos/seed/acc1/640/400" alt="Kit de accesorios para coche" loading="lazy" />
+        </picture>
+        <div class="producto__content">
+          <h3>Kit Accesorios Premium</h3>
+          <p>Tapicería, alfombrillas, cargador rápido y soporte móvil.</p>
+          <div class="producto__meta">
+            <span class="precio">149 €</span>
+          </div>
+          <button class="btn btn--primary">Añadir al carrito</button>
+        </div>
+      </article>
+
+      <!-- Tarjeta 4 -->
+      <article class="producto" data-cat="coches">
+        <picture class="producto__media">
+          <img src="https://picsum.photos/seed/coche2/640/400" alt="Coche SUV gris" loading="lazy" />
+        </picture>
+        <div class="producto__content">
+          <h3>SUV Familiar 4x4</h3>
+          <p>Espacio, seguridad y tracción total para cualquier viaje.</p>
+          <div class="producto__meta">
+            <span class="precio">34.500 €</span>
+          </div>
+          <button class="btn btn--primary">Añadir al carrito</button>
+        </div>
+      </article>
+
+      <!-- Tarjeta 5 -->
+      <article class="producto" data-cat="motos">
+        <picture class="producto__media">
+          <img src="https://picsum.photos/seed/moto2/640/400" alt="Moto naked azul" loading="lazy" />
+        </picture>
+        <div class="producto__content">
+          <h3>Moto Naked 750</h3>
+          <p>Equilibrio perfecto entre ciudad y ruta.</p>
+          <div class="producto__meta">
+            <span class="precio">11.300 €</span>
+          </div>
+          <button class="btn btn--primary">Añadir al carrito</button>
+        </div>
+      </article>
+
+      <!-- Tarjeta 6 -->
+      <article class="producto" data-cat="accesorios">
+        <picture class="producto__media">
+          <img src="https://picsum.photos/seed/acc2/640/400" alt="Cofre de techo aerodinámico" loading="lazy" />
+        </picture>
+        <div class="producto__content">
+          <h3>Cofre de Techo Aerodinámico</h3>
+          <p>Más capacidad sin sacrificar el consumo.</p>
+          <div class="producto__meta">
+            <span class="precio">329 €</span>
+          </div>
+          <button class="btn btn--primary">Añadir al carrito</button>
+        </div>
+      </article>
+
+      <!-- Paginación simulada -->
+      <nav class="paginacion" aria-label="Paginación de catálogo">
+        <a href="#" aria-label="Página anterior">«</a>
+        <a class="is-active" href="#">1</a>
+        <a href="#">2</a>
+        <a href="#">3</a>
+        <a href="#" aria-label="Página siguiente">»</a>
+      </nav>
+    </section>
+
+    <!-- ASIDE: RESUMEN / CARRITO / INFO -->
+    <aside class="sidebar" aria-label="Resumen y carrito">
+      <section class="card">
+        <h4>Resumen del carrito</h4>
+        <ul class="mini-cart">
+          <li>0 artículos</li>
+        </ul>
+        <div class="total"><strong>Total:</strong> 0,00 €</div>
+        <button class="btn btn--ghost" disabled>Finalizar compra</button>
+      </section>
+
+      <section class="card">
+        <h4>Envío y garantía</h4>
+        <p>Envío 24/48h y 2 años de garantía oficial.</p>
+      </section>
+
+      <section class="card">
+        <h4>Ayuda</h4>
+        <p>¿Dudas? Escríbenos por el formulario o por WhatsApp.</p>
+      </section>
+    </aside>
+  </main>
+
+  <!-- TESTIMONIOS -->
+  <section class="opiniones" id="opiniones" aria-label="Opiniones de clientes">
+    <div class="container">
+      <h2>Lo que dicen nuestros clientes</h2>
+      <div class="grid-3">
+        <blockquote class="opinion">
+          <p>“Atención excelente y entrega rapidísima. El coche llegó impecable.”</p>
+          <footer>— Laura G.</footer>
+        </blockquote>
+        <blockquote class="opinion">
+          <p>“La moto es una pasada. Todo según lo prometido.”</p>
+          <footer>— Iván M.</footer>
+        </blockquote>
+        <blockquote class="opinion">
+          <p>“Compré accesorios y la calidad es de primera. Repetiré.”</p>
+          <footer>— Marta R.</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq" aria-label="Preguntas frecuentes">
+    <div class="container">
+      <h2>Preguntas frecuentes</h2>
+      <details>
+        <summary>¿Hacen envíos a toda España?</summary>
+        <p>Sí, enviamos a toda la península y Baleares. Consulta Canarias.</p>
+      </details>
+      <details>
+        <summary>¿Qué métodos de pago aceptan?</summary>
+        <p>Tarjeta, transferencia y financiación con terceros.</p>
+      </details>
+      <details>
+        <summary>¿Puedo probar el vehículo antes de comprar?</summary>
+        <p>Claro, con cita previa en nuestro showroom.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter" aria-label="Suscripción a novedades">
+    <div class="container">
+      <h2>Recibe ofertas y novedades</h2>
+      <form class="newsletter__form" action="#" method="post">
+        <label class="sr-only" for="email-news">Correo electrónico</label>
+        <input id="email-news" type="email" name="email" placeholder="tu@correo.com" required />
+        <button class="btn btn--primary" type="submit">Suscribirme</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="contacto" id="contacto" aria-label="Formulario de contacto">
+    <div class="container">
+      <h2>Contáctanos</h2>
+      <form class="contacto__form" action="#" method="post">
+        <div class="grid-2">
+          <label>Nombre
+            <input type="text" name="nombre" required />
+          </label>
+          <label>Teléfono
+            <input type="tel" name="telefono" />
+          </label>
+        </div>
+        <label>Correo electrónico
+          <input type="email" name="email" required />
+        </label>
+        <label>Mensaje
+          <textarea name="mensaje" rows="5" required></textarea>
+        </label>
+        <button class="btn btn--primary" type="submit">Enviar</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer__grid">
+      <p>© 2025 Productos Importados</p>
+      <nav aria-label="Navegación secundaria">
+        <ul>
+          <li><a href="#catalogo">Catálogo</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>
